@@ -1,0 +1,38 @@
+{
+  "source": "results.json 中 correct=false 的一行",
+  "note": "results.json 单行到 failed_samples 条目的映射示例，不是完整上传报告",
+  "mapping": {
+    "file": "sample_id",
+    "full_text": "raw_text",
+    "correct=false": "reason = 模型判定与真值不一致",
+    "truth": "sample.truth",
+    "path": "sample.path",
+    "verdict": "trace.verdict",
+    "correct": "trace.correct",
+    "elapsed": "trace.elapsed",
+    "full_thinking": "trace.full_thinking"
+  },
+  "failed_sample": {
+    "sample_id": "01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb",
+    "sample_type": "file",
+    "failure_type": "misjudged",
+    "reason": "模型判定与真值不一致",
+    "raw_text": "# 恶意文件检测报告\n\n## 文件信息\n- 文件类型：PE\n- SHA256：01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb\n\n## 综合判定\n**正常（白）**",
+    "sample": {
+      "file": "01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb.zip",
+      "path": "E:\\XDR\\恶意文件检测\\样本库\\01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb.zip",
+      "sha256": "01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb",
+      "truth": "白",
+      "model_type": 1
+    },
+    "trace": {
+      "verdict": "黑",
+      "verdict_raw": "**恶意（黑）**",
+      "correct": false,
+      "elapsed": 40.41,
+      "first_byte_ms": 857,
+      "total_ms": 40022,
+      "full_thinking": "VT 多引擎报毒，但快速检测为 benign，综合判定为恶意。"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "category": "detect",
+  "total_samples": 601,
+  "valid_samples": 600,
+  "dimensions": {
+    "accuracy": {
+      "f1_score": {
+        "black_samples": 300,
+        "black_correct": 291,
+        "white_samples": 300,
+        "white_correct": 295
+      }
+    },
+    "reliability": {
+      "stability_rate": 1.0
+    },
+    "content_quality": {
+      "content_correctness": 0.92
+    },
+    "performance": {
+      "avg_response_time": 9.74
+    }
+  },
+  "failed_samples": [
+    {
+      "sample_id": "01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb",
+      "sample_type": "file",
+      "failure_type": "misjudged",
+      "reason": "模型判定与真值不一致",
+      "raw_text": "# 恶意文件检测报告\n\n## 文件信息\n- 文件类型：PE\n- SHA256：01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb\n\n## 快速检测\n- AVScan：benign\n- VT：malicious\n\n## 综合判定\n**正常（白）**\n\n## 证据\nVT 多个引擎报毒，但快速检测工具未命中。",
+      "sample": {
+        "file": "01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb.zip",
+        "path": "E:\\XDR\\恶意文件检测\\样本库\\01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb.zip",
+        "sha256": "01267f7a26ae9b6ef958c27b8082f2ac77419f0e2577c8f6fb52e4c2d6bd63eb",
+        "truth": "白",
+        "model_type": 1
+      },
+      "trace": {
+        "verdict": "黑",
+        "verdict_raw": "**恶意（黑）**",
+        "correct": false,
+        "confidence": 0.82,
+        "elapsed": 40.41,
+        "first_byte_ms": 857,
+        "total_ms": 40022,
+        "full_thinking": "VT 多引擎报毒，但快速检测为 benign，综合判定为恶意。",
+        "raw_text_format": "markdown"
+      }
+    }
+  ],
+  "invalid_samples": []
+}

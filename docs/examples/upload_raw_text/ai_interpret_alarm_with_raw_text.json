@@ -1,0 +1,87 @@
+{
+  "category": "generate",
+  "total_samples": 50,
+  "valid_samples": 46,
+  "dimensions": {
+    "accuracy": {
+      "content_compliance": 92
+    },
+    "reliability": {
+      "core_conclusion_stability": 0.94
+    },
+    "content_quality": {
+      "format_compliance": 0.98
+    },
+    "performance": {
+      "first_packet_time": 0.26,
+      "avg_response_time": 24.14
+    }
+  },
+  "failed_samples": [
+    {
+      "sample_id": "alarm_03",
+      "sample_type": "id",
+      "failure_type": "call_failed",
+      "reason": "AI调用超时",
+      "raw_text": "",
+      "sample": {
+        "alarm_id": "alarm_03",
+        "title": "可疑横向移动告警",
+        "source": "XDR告警"
+      },
+      "trace": {
+        "error": "AI调用超时",
+        "elapsed": 30.0
+      }
+    },
+    {
+      "sample_id": "alarm_07",
+      "sample_type": "id",
+      "failure_type": "call_failed",
+      "reason": "大模型连接异常",
+      "raw_text": "",
+      "sample": {
+        "alarm_id": "alarm_07",
+        "title": "异常登录行为告警",
+        "source": "XDR告警"
+      },
+      "trace": {
+        "error": "大模型连接异常",
+        "elapsed": 31.2
+      }
+    },
+    {
+      "sample_id": "alarm_19",
+      "sample_type": "id",
+      "failure_type": "call_failed",
+      "reason": "无AI响应内容",
+      "raw_text": "",
+      "sample": {
+        "alarm_id": "alarm_19",
+        "title": "恶意域名访问告警",
+        "source": "XDR告警"
+      },
+      "trace": {
+        "error": "无AI响应内容",
+        "elapsed": 28.7
+      }
+    }
+  ],
+  "invalid_samples": [
+    {
+      "sample_id": "alarm_25",
+      "sample_type": "id",
+      "failure_type": "data_invalid",
+      "reason": "业务数据不存在",
+      "raw_text": "",
+      "sample": {
+        "alarm_id": "alarm_25",
+        "title": "已删除告警",
+        "source": "XDR告警"
+      },
+      "trace": {
+        "error": "告警不存在"
+      }
+    }
+  ]
+}

@@ -68,14 +68,31 @@
 
 ```json
 "failed_samples": [
-  { "sample_id": "attack_003", "reason": "AI调用超时" }
+  { "sample_id": "attack_003", "reason": "AI调用超时" },
+  {
+    "sample_id": "attack_004",
+    "reason": "模型判定与真值不一致",
+    "raw_text": "# AI 分析\n该样本被判定为正常，但真值为恶意。",
+    "truth": "恶意",
+    "verdict": "正常",
+    "elapsed": 12.3
+  }
 ]
 ```
 
-| 字段 | 填什么 |
-|------|--------|
-| `sample_id` | 失败样本ID |
-| `reason` | 失败原因 |
+| 字段 | 必填 | 填什么 |
+|------|:---:|--------|
+| `sample_id` | ✅ | 失败样本ID |
+| `reason` |  | 失败原因；可选，允许与 `raw_text` 同时为空 |
+| `raw_text` |  | AI 原始输出，用于失败样本溯源展示；可选，允许与 `reason` 同时为空 |
+| 其他字段 | 否 | `truth/verdict/elapsed/full_thinking` 等会原样保留并在详情页展示 |
+
+兼容别名：
+
+- `file` / `id` / `case_id` 可作为 `sample_id`；
+- `full_text` / `raw_output` 可作为 `raw_text`；
+- `error` / `message` 可作为 `reason`；
+- 样本级格式中的 `correct=false` 会自动推导为“模型判定与真值不一致”，`ok=false` 会自动推导为“AI调用失败”。
 
 没有失败样本则填 `[]`。
 

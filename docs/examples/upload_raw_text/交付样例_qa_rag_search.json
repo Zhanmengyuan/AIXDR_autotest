@@ -1,0 +1,44 @@
+{
+  "category": "qa",
+  "total_samples": 431,
+  "valid_samples": 430,
+  "dimensions": {
+    "accuracy": {
+      "answer_correctness": 0.84
+    },
+    "content_quality": {
+      "answer_relevancy": 0.86,
+      "context_precision": 0.83,
+      "context_recall": 0.79
+    },
+    "performance": {
+      "first_packet_time": 0.28,
+      "avg_response_time": 5.14
+    }
+  },
+  "failed_samples": [
+    {
+      "sample_id": "rag_q_045",
+      "sample_type": "json",
+      "failure_type": "misjudged",
+      "reason": "答案与标准答案不一致",
+      "raw_text": "# RAG 回答\n\n## 问题\n如何快速定位内网横向移动？\n\n## 回答\n建议从以下三个方向排查：\n1. 关注 SMB/RDP 等横向协议异常连接；\n2. 关联登录失败与账号提权事件；\n3. 检查主机间扫描行为。\n\n## 引用\n- doc_1：横向移动检测最佳实践\n- doc_2：内网失陷排查手册",
+      "sample": {
+        "question": "如何快速定位内网横向移动？",
+        "expected_answer": "应先检查 SMB/RDP 横向连接，再结合登录失败、提权和扫描行为综合研判。",
+        "top_k": 5,
+        "dataset": "rag_eval_v1"
+      },
+      "trace": {
+        "answer": "建议从 SMB/RDP 异常连接、登录失败与提权、主机扫描三个方向排查。",
+        "citations": ["doc_1", "doc_2"],
+        "context_precision": 0.6,
+        "context_recall": 0.5,
+        "correct": false,
+        "elapsed": 5.14,
+        "raw_text_format": "markdown"
+      }
+    }
+  ],
+  "invalid_samples": []
+}

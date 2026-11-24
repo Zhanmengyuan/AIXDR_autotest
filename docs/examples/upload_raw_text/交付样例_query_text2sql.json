@@ -1,0 +1,39 @@
+{
+  "category": "query",
+  "total_samples": 393,
+  "valid_samples": 392,
+  "dimensions": {
+    "accuracy": {
+      "result_accuracy": 0.848
+    },
+    "reliability": {
+      "execution_success_rate": 0.98
+    },
+    "performance": {
+      "avg_response_time": 3.21
+    }
+  },
+  "failed_samples": [
+    {
+      "sample_id": "query_0032",
+      "sample_type": "json",
+      "failure_type": "execution_error",
+      "reason": "SQL执行失败：Unknown column 'alert_level'",
+      "raw_text": "SELECT alert_level, COUNT(*) AS cnt\nFROM xdr_alarm\nWHERE ts >= DATE_SUB(NOW(), INTERVAL 7 DAY)\nGROUP BY alert_level\nORDER BY cnt DESC\nLIMIT 10;",
+      "sample": {
+        "question": "最近7天告警TOP10",
+        "schema": "xdr_alarm",
+        "expected_sql": "SELECT severity, COUNT(*) AS cnt FROM xdr_alarm WHERE ts >= DATE_SUB(NOW(), INTERVAL 7 DAY) GROUP BY severity ORDER BY cnt DESC LIMIT 10;"
+      },
+      "trace": {
+        "actual_sql": "SELECT alert_level, COUNT(*) AS cnt\nFROM xdr_alarm\nWHERE ts >= DATE_SUB(NOW(), INTERVAL 7 DAY)\nGROUP BY alert_level\nORDER BY cnt DESC\nLIMIT 10;",
+        "execution_success": false,
+        "result_match": false,
+        "error": "Unknown column 'alert_level'",
+        "elapsed": 3.21,
+        "raw_text_format": "sql"
+      }
+    }
+  ],
+  "invalid_samples": []
+}

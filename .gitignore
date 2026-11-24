@@ -6,8 +6,18 @@ __pycache__/
 dist/
 build/
 
+# Keep committed frontend build so `python run_server.py` serves the UI directly
+!web/dist/
+!web/dist/**
+
+# Frontend dependencies
+web/node_modules/
+
 # Virtual environment
 .venv/
+
+# Local secrets / environment
+.env
 
 # IDE
 .vscode/
@@ -18,6 +28,7 @@ build/
 
 # Generated outputs
 outputs/
+/results.json
 
 # Logs
 logs/

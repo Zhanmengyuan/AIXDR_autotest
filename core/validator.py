@@ -9,6 +9,50 @@ import yaml
 from typing import Any, Dict, List, Tuple, Optional
 
 
+SAMPLE_LIST_FIELDS = ("failed_samples", "invalid_samples")
+SAMPLE_ID_ALIASES = ("file", "id", "case_id")
+SAMPLE_REASON_ALIASES = ("error", "message")
+SAMPLE_TEXT_FIELDS = ("raw_text", "full_text", "raw_output")
+
+
+def normalize_sample_items(data: Dict[str, Any]) -> None:
+    """兼容外部样本级 JSON 格式（原地补充 v3 契约字段）。
+
+    支持：
+    - 用 file / id / case_id 作为 sample_id 的别名；
+    - 用 error / message 作为 reason 的别名；
+    - 用 correct=false 推导“模型判定与真值不一致”；
+    - 用 ok=false 推导“AI调用失败”；
+    - 保留 raw_text / full_text / raw_output 等溯源字段，由 API 原样返回。
+    """
+    if not isinstance(data, dict):
+        return
+    for field in SAMPLE_LIST_FIELDS:
+        samples = data.get(field)
+        if not isinstance(samples, list):
+            continue
+        for sample in samples:
+            if not isinstance(sample, dict):
+                continue
+            if not sample.get("sample_id"):
+                for alias in SAMPLE_ID_ALIASES:
+                    value = sample.get(alias)
+                    if value:
+                        sample["sample_id"] = str(value)
+                        break
+            if not sample.get("reason"):
+                for alias in SAMPLE_REASON_ALIASES:
+                    value = sample.get(alias)
+                    if value:
+                        sample["reason"] = str(value)
+                        break
+                if not sample.get("reason"):
+                    if sample.get("correct") is False:
+                        sample["reason"] = "模型判定与真值不一致"
+                    elif sample.get("ok") is False:
+                        sample["reason"] = "AI调用失败"
+
+
 class AgentManifest:
     """单个智能体的声明文件"""
 
@@ -70,6 +114,9 @@ def validate_result(
 
     返回 (是否通过, 错误信息)
     """
+    # 兼容外部样本级格式：先补齐 sample_id / reason
+    normalize_sample_items(data)
+
     # 1. category 校验
     category = data.get("category")
     if not category:
@@ -138,9 +185,13 @@ def validate_result(
             if not isinstance(s, dict):
                 return False, f"{field}[{i}] 必须是对象"
             if not s.get("sample_id"):
-                return False, f"{field}[{i}] 缺少 sample_id"
-            if not s.get("reason"):
-                return False, f"{field}[{i}] 缺少 reason"
+                return False, f"{field}[{i}] 缺少 sample_id（或 file / id / case_id）"
+            # reason / raw_text 均为可选，允许都为空；只有 sample_id 必填
+            if s.get("reason") is not None and not isinstance(s["reason"], str):
+                return False, f"{field}[{i}].reason 必须是字符串"
+            for key in SAMPLE_TEXT_FIELDS:
+                if s.get(key) is not None and not isinstance(s[key], str):
+                    return False, f"{field}[{i}].{key} 必须是字符串"
 
     return True, ""
 

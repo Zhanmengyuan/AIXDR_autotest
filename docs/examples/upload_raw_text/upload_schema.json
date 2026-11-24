@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AIXDR 智能体测试报告上传格式（含 raw_text / sample）",
+  "type": "object",
+  "required": [
+    "category",
+    "total_samples",
+    "valid_samples",
+    "dimensions"
+  ],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": ["detect", "generate", "query", "qa"]
+    },
+    "total_samples": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_samples": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dimensions": {
+      "type": "object"
+    },
+    "failed_samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/sampleItem"
+      }
+    },
+    "invalid_samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/sampleItem"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "sampleItem": {
+      "type": "object",
+      "required": ["sample_id"],
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample_type": {
+          "type": "string",
+          "enum": ["file", "json", "id", "text"]
+        },
+        "failure_type": {
+          "type": "string",
+          "enum": [
+            "call_failed",
+            "misjudged",
+            "format_error",
+            "execution_error",
+            "data_invalid"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "raw_text": {
+          "type": "string"
+        },
+        "full_text": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "object"
+        },
+        "trace": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

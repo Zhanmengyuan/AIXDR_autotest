@@ -1,0 +1,17 @@
+{
+  "note": "片段示例，不是完整 v3 报告，不能直接上传",
+  "failed_samples": [
+    {
+      "sample_id": "sample-min-001",
+      "raw_text": "AI 原始输出……",
+      "reason": "模型判定与真值不一致"
+    },
+    {
+      "sample_id": "sample-min-002",
+      "reason": "AI调用超时"
+    },
+    {
+      "sample_id": "sample-min-003"
+    }
+  ]
+}
