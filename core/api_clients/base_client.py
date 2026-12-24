@@ -36,20 +36,21 @@ class BaseAPIClient:
         return self._auth_client
 
     def _ensure_authenticated(self):
-        """确保已登录并Cookie有效，优先复用 config 中已有的 Cookie"""
-        # 如果 config 中已有 Cookie，直接同步到本实例 headers，不重新登录
+        """确保已登录并Cookie有效；临近过期时主动刷新"""
         existing_cookie = self.config.get("cookie", "")
-        if existing_cookie:
+        expiring_fn = getattr(self.config, "cookie_expiring", None)
+        expiring = expiring_fn() if callable(expiring_fn) else not existing_cookie
+        if existing_cookie and not expiring:
             self.headers['Cookie'] = existing_cookie
             return
 
-        # 无 Cookie 才走登录流程
-        auth_client = self._get_auth_client()
-        if not auth_client.is_cookie_valid():
-            cookie = auth_client.get_cookie()
-            if cookie:
-                self._update_headers_cookie(cookie)
-                self.config.update_cookie(cookie)
+        # 无 Cookie 或即将过期 → 重新登录刷新
+        if existing_cookie and expiring:
+            print("[Auth] Cookie 即将过期，主动刷新...")
+        self._refresh_auth_if_needed()
+        latest = self.config.get("cookie", "")
+        if latest:
+            self.headers['Cookie'] = latest
 
     def _update_headers_cookie(self, cookie: str):
         """更新请求头中的Cookie"""

@@ -1,0 +1,459 @@
+{
+  "_说明": "告警解读测试样本（10.21.19.99环境）：16轨道A + 40轨道B（含glm-5.2基于证据的N1预判）",
+  "_条目格式": {
+    "biz_id": "告警ID",
+    "track": "A/B",
+    "ai_result": "成功/失败/未知/空",
+    "cat2": "二级类型",
+    "alert_name": "告警名称",
+    "n1_model": "轨道B模型预判N1"
+  },
+  "恶意程序": [
+    {
+      "biz_id": "7785532658777292800",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "隧道通信行为",
+      "alert_name": "检测到VPN工具WireGuard"
+    },
+    {
+      "biz_id": "7785535143751417855",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "隧道通信行为",
+      "alert_name": "检测到VPN工具WireGuard"
+    },
+    {
+      "biz_id": "7786417676215091200",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "隧道通信行为",
+      "alert_name": "检测到VPN工具WireGuard"
+    },
+    {
+      "biz_id": "7784750606972846080",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "情报检测到僵尸网络活动行为",
+      "alert_name": "检测到查询僵尸网络相关域名：probe.flowiq-labs.com",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7784750848732528640",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "命中可疑情报",
+      "alert_name": "检测到恶意DNS域名www.pillar.security解析到公网DNS服务器",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7789714800738484224",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "情报检测到挖矿木马活动行为",
+      "alert_name": "检测到查询挖矿软件相关域名：info.ackng.com",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7792152029724041216",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "情报检测到挖矿木马活动行为",
+      "alert_name": "检测到查询挖矿软件相关域名：info.ackng.com",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7803597376787415038",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "传输远控木马行为",
+      "alert_name": "检测到上传木马：Trojan.Script.Agent",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7804325797200453632",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "传输远控木马行为",
+      "alert_name": "检测到上传木马：Trojan.Script.Agent",
+      "n1_model": "攻击失败"
+    }
+  ],
+  "扫描探测": [
+    {
+      "biz_id": "7785438776194465792",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "其他扫描行为",
+      "alert_name": "检测到外网网络扫描行为"
+    },
+    {
+      "biz_id": "7786561120875020288",
+      "track": "A",
+      "ai_result": "未知",
+      "cat2": "利用扫描器扫描行为",
+      "alert_name": "检测到外网漏洞扫描行为"
+    },
+    {
+      "biz_id": "7784700948728741888",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "ip扫描行为",
+      "alert_name": "检测到IP地址扫描行为",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7784613070208204800",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "扫描行为",
+      "alert_name": "检测到/.svn/entries敏感文件访问行为",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7785702429741252608",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "利用扫描器扫描行为",
+      "alert_name": "检测到外网漏洞扫描行为",
+      "n1_model": "攻击失败"
+    }
+  ],
+  "异常行为": [
+    {
+      "biz_id": "7784740699993243648",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "跳板代理行为",
+      "alert_name": "检测到远程连接工具ToDesk域名访问"
+    },
+    {
+      "biz_id": "7785059932698542080",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "跳板代理行为",
+      "alert_name": "检测到远程连接工具ToDesk域名访问"
+    },
+    {
+      "biz_id": "7803597094426869758",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "跳板代理行为",
+      "alert_name": "检测到远程连接工具ToDesk域名访问",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7836968239313002495",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "跳板代理行为",
+      "alert_name": "检测到软件漏洞：Apache Mod_proxy反向代理漏洞",
+      "n1_model": "攻击失败"
+    }
+  ],
+  "通用Web攻击": [
+    {
+      "biz_id": "7786821604769497087",
+      "track": "A",
+      "ai_result": "成功",
+      "cat2": "SQL注入攻击",
+      "alert_name": "检测到SQL注入攻击(机器学习)"
+    },
+    {
+      "biz_id": "7784703271332970496",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "目录遍历攻击",
+      "alert_name": "检测到目录遍历攻击(机器学习)"
+    },
+    {
+      "biz_id": "7785028133767315456",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "网站不安全配置",
+      "alert_name": "检测到未授权访问：Swagger UI未授权访问漏洞",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7785117387616911360",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "目录遍历攻击",
+      "alert_name": "检测到目录遍历攻击(机器学习)",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7784685647840641024",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "网站不安全配置",
+      "alert_name": "检测到未授权访问：Swagger UI未授权访问漏洞",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7785117387214258176",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "服务端请求伪造攻击",
+      "alert_name": "检测到SSRF文件访问行为",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7785127626047193088",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "网站不安全配置",
+      "alert_name": "检测到未授权访问：Nacos JWT使用硬编码密钥",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7784552864698826752",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "网站不安全配置",
+      "alert_name": "检测到未授权访问：Alibaba Nacos敏感信息泄漏漏洞",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7787191522014707712",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "网站不安全配置",
+      "alert_name": "检测到未授权访问：Nacos JWT使用硬编码密钥",
+      "n1_model": "攻击成功"
+    }
+  ],
+  "漏洞攻击": [
+    {
+      "biz_id": "7785042718066966528",
+      "track": "A",
+      "ai_result": "成功",
+      "cat2": "远程命令/代码执行漏洞攻击",
+      "alert_name": "检测到Struts代码执行攻击(机器学习)"
+    },
+    {
+      "biz_id": "7784701755343732736",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "远程命令/代码执行漏洞攻击",
+      "alert_name": "检测到通用命令执行攻击"
+    },
+    {
+      "biz_id": "7784864007464124416",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "漏洞攻击行为",
+      "alert_name": "检测到软件漏洞：GNU Bash远程命令执行漏洞(CVE-2014-6271)",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7784907824217161727",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "未授权/控制失效漏洞攻击",
+      "alert_name": "检测到未授权访问：Nacos Open API未授权漏洞",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7784916061293346815",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "未授权/控制失效漏洞攻击",
+      "alert_name": "检测到未授权访问：Alerta认证绕过漏洞(CVE-2020-26214)",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7788150710182264832",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "未授权/控制失效漏洞攻击",
+      "alert_name": "检测到未授权访问：SpringBoot Actuator敏感接口未授权访问漏洞(Actuator)",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7788156049900355584",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "未授权/控制失效漏洞攻击",
+      "alert_name": "检测到未授权访问：SpringBoot Actuator敏感接口未授权访问漏洞(Actuator)",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7784387554796601344",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "远程命令/代码执行漏洞攻击",
+      "alert_name": "检测到WinRM服务远程执行命令行为",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7784432812746047488",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "未授权/控制失效漏洞攻击",
+      "alert_name": "检测到未授权访问：Nacos Open API未授权漏洞",
+      "n1_model": "攻击成功"
+    }
+  ],
+  "数据安全": [
+    {
+      "biz_id": "7785097321395486720",
+      "track": "A",
+      "ai_result": "成功",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到信息泄漏：Chroma DB存在swagger敏感信息泄露漏洞"
+    },
+    {
+      "biz_id": "7784864004175790080",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到信息泄漏：Chroma DB存在swagger敏感信息泄露漏洞"
+    },
+    {
+      "biz_id": "7784743393407500287",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到PHPINFO文件访问行为",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7784837323838947328",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到尝试读取配置文件行为",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7784958944796966912",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到PHPINFO文件访问行为",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7785097318040043520",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到信息泄漏：Chroma DB存在swagger敏感信息泄露漏洞",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7786180415108120574",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到信息泄漏：GitLab信息泄露漏洞(CVE-2023-5612)",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7789069211453538304",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "敏感信息泄露",
+      "alert_name": "检测到信息泄漏：GitLab信息泄露漏洞(CVE-2023-5612)",
+      "n1_model": "攻击成功"
+    }
+  ],
+  "身份与凭据安全": [
+    {
+      "biz_id": "7785040399254388736",
+      "track": "A",
+      "ai_result": "成功",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到HTTP BASIC弱密码登录尝试"
+    },
+    {
+      "biz_id": "7787332279669276672",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到HTTP弱密码登录尝试"
+    },
+    {
+      "biz_id": "7784749934810464256",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "账号暴力破解攻击",
+      "alert_name": "检测到SSH暴破/频繁登录行为",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7784970503694811133",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "账号暴力破解攻击",
+      "alert_name": "检测到SSH暴破/频繁登录行为",
+      "n1_model": "无法研判"
+    },
+    {
+      "biz_id": "7784634535347453952",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到弱口令：阿里巴巴Nacos默认密码登录",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7784641500777775104",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到Mysql空口令登录",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7784432815933718528",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到HTTP弱密码登录",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7785243522417786880",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到HTTP弱密码登录",
+      "n1_model": "攻击成功"
+    },
+    {
+      "biz_id": "7786484722802065408",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到弱口令：Netlink GPON路由器默认口令登录漏洞",
+      "n1_model": "攻击失败"
+    },
+    {
+      "biz_id": "7803597268238827513",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "弱口令登录",
+      "alert_name": "检测到弱口令：FREEDOM-Administration默认密码漏洞",
+      "n1_model": "攻击失败"
+    }
+  ],
+  "探测扫描": [
+    {
+      "biz_id": "7792196996488126461",
+      "track": "A",
+      "ai_result": "失败",
+      "cat2": "其他扫描行为",
+      "alert_name": "检测到内网对内网发起大量扫描行为-1"
+    },
+    {
+      "biz_id": "7784700929132953600",
+      "track": "B",
+      "ai_result": "",
+      "cat2": "其他扫描行为",
+      "alert_name": "检测到内网对内网发起大量扫描行为-1",
+      "n1_model": "无法研判"
+    }
+  ]
+}

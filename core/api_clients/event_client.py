@@ -257,3 +257,34 @@ class EventAPIClient(BaseAPIClient):
             "result_raw": result_raw,
             "raw_result": raw
         }
+
+    # ── 事件抽取（relateAlarmList）──
+    EVENT_EXTRACT_ENDPOINT = "/maxs/rv/szrInterp/_eventInfoExtract"
+
+    def get_event_extract(self, event_id: str) -> Dict[str, Any]:
+        """调用事件抽取接口，获取 event_info / relateAlarmList
+
+        API: GET /maxs/rv/szrInterp/_eventInfoExtract?snowId=<事件ID>
+        返回（RV 直接返回 EventExtractInfo，无 code/data 外层；也兼容包裹结构）:
+          {
+            "event_info": {..., "relateAlarmList": [...], "relateAlarmListDesc": "..."},
+            "asset_info": [...], "intelligence_info": {...}, "vuln_info": {...}
+          }
+        失败返回 {"error": ...}
+        """
+        result = self.get(self.EVENT_EXTRACT_ENDPOINT, params={"snowId": str(event_id)})
+        if not isinstance(result, dict):
+            return {"error": "事件抽取返回非对象"}
+        if "error" in result:
+            return result
+        event_info = result.get("event_info")
+        if isinstance(event_info, dict):
+            return result
+        # 兼容被包在 data 内的结构
+        data = result.get("data")
+        if isinstance(data, dict) and isinstance(data.get("event_info"), dict):
+            return data
+        code = result.get("code")
+        if code is not None and str(code) != "200":
+            return {"error": f"事件抽取接口 code={code}: {result.get('message', '')}"}
+        return {"error": "事件抽取返回缺少 event_info"}

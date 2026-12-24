@@ -26,6 +26,7 @@ auth:
   public_key_endpoint: "/maxs/auth/publicKey"
   auto_login: true  # 是否自动登录获取Cookie
   cookie_lifetime: 1700  # Cookie有效期（秒），约30分钟
+  cookie_refresh_before: 300  # 距过期少于多少秒时主动刷新Cookie（默认300）
 
 # Redis配置（用于绕过验证码）
 redis:
@@ -33,7 +34,6 @@ redis:
   port: 16379
   db: 2
   password: "!QAZxsw2#EDC(0Ol1)"
-
 
 # 沙箱报告数据库配置（PostgreSQL，与 AIXDR 平台同机，不再硬编码）
 database:
@@ -47,41 +47,12 @@ database:
   id_column: "id"                   # 报告 ID 列
   search_column: "EXT_Field_ONE"    # 存放文件哈希/报告内容的列（哈希→ID 映射来源）
 
-
 # 资产字段映射配置
 field_mapping:
   risk_level:
     - "RISK_LEVEL"
     - "riskLevel"
     - "risk_level"
-
-
-# 测试资产ID列表 
-test_assets:
-
-  - "2123194834584657922"
-
-
-# 测试告警ID列表 
-
-test_alarms:
-
-  - "7880313212024168448"
-
-
-# 测试事件ID列表 
-test_events:
-
-  - "7880758621698883584"
-
-
-# 测试漏洞cve列表 
-test_vulns:
-
-  - "1"
-
-
-
 
 # LLM配置（用于LLM-as-a-Judge审查）
 llm:
@@ -91,73 +62,3 @@ llm:
 
 # 稳定性测试配置（仅对告警、事件、漏洞模块生效）
 enable_stability_test: true  # 设置为true启用核心结论稳定性测试（会进行二次解读）
-
-# 稳定性测试专用ID配置（单独运行稳定性测试时使用）告警50
-stability_test_alarms:
-
-  - "7880313212024168448"
- 
-
-stability_test_events:
-
-  - "7880758621698883584"
-
-
-stability_test_vulns:
-
-  - "1"
-
-
-# 沙箱测试样本ID列表（50个）
-test_sandboxes:
-
-  - "2c1fd91bc1ce1c71c2b7421ef79c015df19c0ff9"
-  - "3033a7a80a1f5174a59059b86a6bbd6a9f6c5bca"
-  - "32fe0c23b6911e44ac60fc370a4072b50cc0b1c1"
-  - "5d096d29712ebc44b984b6213282f378afc5f334"
-  - "2f4b2dc050f3271a44c5bc54666408aaeb42917c"
-  - "3d56bed50ec264f2300efa4a7b4cd64cff6558b8"
-  - "6367510a18f07252168ebdd7029f0e6cde919b8c"
-  - "3898bf670e58930ce0d03dcaa1906661ca28e5d3"
-  - "62318f1013dcbf0789e9e56a55079166c64a5b5b"
-  - "6748ff60480c52149df79e8883f902482efa9ad8"
-  - "2fa7ef17fe67af5708053f486f59fd2550d86b54"
-  - "6fcdd641600e85aae4c09c657c7f2b718b3818c9"
-  - "3147b2e36642b77e237a19e26d7cee42c50a4bfd"
-  - "401a23646ee2fad30c075dcfa7473aee642e062e"
-  - "5bfff95021bc531e74b8286ae8ed1df6f3c4e32e"
-  - "3e35f1b8756ed35398e58262e9570e7ad3f4f93b"
-  - "6c3fca6e686e4690076fbf8ffa2dab5cd43d3d91"
-  - "5e5d2cd5b0562e4c7635173ce87080e89b40d177"
-  - "5ef0b193812f1d6811a0338a9f4ae756dd8f8660"
-  - "319e92693d1ef6ea296a945577269625d10ce682"
-  - "2c89f903ad958316ed22706c740cde7ee759247f"
-  - "5bcc8138240f237ca79be9566dc53e46f5cafbf2"
-  - "3b19180cf42fad8ca85737723345bf8002e6189b"
-  - "5df974b7236c29b7535a65101b6709cfe7dde9fa"
-  - "3d0d03252c58fb36bdd413640cb4e95372611d1b"
-  - "3dedc765bf99f7d8e1dd2f5dd67c6b21eb34d376"
-  - "60f860177763e21cbbbf98621423fd0fb924149b"
-  - "4129c86a234dd50231339a351f424fb304e9c39f"
-  - "36d0597a8d278adcf65531cd6006572e73c03921"
-  - "5fd1cf12e73a90c54c3e791d36946453c4dbd528"
-  - "34c218745fa1d79f88eb298414fbc3933593e123"
-  - "NONAMEFL"
-  - "5db8b167c96d8b6139f5732f5a6b8513ae08615b"
-  - "3dd5495b8e2baabf4b8b04ce4af632e7f146b2ce"
-  - "2d7de1ed0870825ac881506f66737a52b5c8f52d"
-  - "32c2fefbf3d055c60f9f7a1585d0b50e6c55e9a8"
-  - "5b9ca43afd4a8251d616f42fd4b7ba6e106133b8"
-  - "36aa14cffe21321b188c0617410c2a45700604a1"
-  - "3372402dda40ce9ca33e945d9555c8701bf33fdf"
-  - "40807fe9db5cc6743eb017b3de3b2818f69babef"
-  - "67c9463fabe891cdedbd32d226e81acee2c5388d"
-  - "395cd533891774c97e9dd72a34c23a35c1786125"
-  - "360cb0d6a4f1e4a2fa4472627597b0ec2c926ddd"
-  - "wertyulkjnbvcxxcb.exe"
-  - "354cebc4b15e0fb954dca3c161e30f4f64ead118"
-  - "5f2596abd72b383defe79f9c226a5f499dd6c7e8"
-  - "33aebac73fedcbfa3b139cbbc00f1d619b2306a3"
-  - "32f378b2a46021235c40fabb050b4ce3f8b06f4d"
-  - "37f455a1ad60e74ce15a438a726bbb5096ec0964"
-  - "3738a08dc3e320c25f9a8be712353b7b6c2c9455"

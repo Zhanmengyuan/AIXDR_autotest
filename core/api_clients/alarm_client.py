@@ -133,8 +133,8 @@ class AlarmAPIClient(BaseAPIClient):
         payload = {
             "selectAllFlag": True,
             "orgIds": ["1"],
-            "startTime": "2026-06-01 00:00:00",
-            "endTime": "2026-11-30 00:00:00",
+            "startTime": (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d %H:%M:%S"),
+            "endTime": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "advanced": 0,
             "whitelistAlarm": 0,
             "conditionUnitList": [
@@ -270,8 +270,8 @@ class AlarmAPIClient(BaseAPIClient):
         payload = {
             "selectAllFlag": True,
             "orgIds": ["1"],
-            "startTime": "2026-06-01 00:00:00",
-            "endTime": "2026-11-30 00:00:00",
+            "startTime": (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d %H:%M:%S"),
+            "endTime": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "advanced": 0,
             "whitelistAlarm": 0,
             "conditionUnitList": [

@@ -1,0 +1,565 @@
+{
+  "model": "kimi-k2.6",
+  "results": [
+    {
+      "biz_id": "7784750606972846080",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始数据中仅包含DNS协议（端口53）的告警元数据，无HTTP请求/响应内容、无DNS查询的具体响应结果（如解析是否成功、返回的IP地址等），仅有情报命中记录（probe.flowiq-labs.com被标记为僵尸网络相关域名），无法确认攻击是否成功建立连接或达到实际攻击效果。"
+    },
+    {
+      "biz_id": "7784750848732528640",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "该事件为DNS协议告警，仅记录了10.21.123.17向DNS服务器10.24.120.190查询恶意域名www.pillar.security的行为，但原始数据中缺少DNS响应内容（如解析结果、返回的IP地址等），无法判断该DNS查询是否成功解析、是否建立了后续连接或达到攻击目的，仅有请求行为无法确认攻击成功或失败。"
+    },
+    {
+      "biz_id": "7784700948728741888",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始数据中核心证据字段为空（{}），仅包含告警平台元数据（IP、端口、资产信息等），无HTTP请求/响应内容、无载荷、无进程/文件执行结果、无会话或审计记录等能确认扫描行为是否成功的同次结果证据。平台标签'检测到IP地址扫描行为'不能作为判定依据。"
+    },
+    {
+      "biz_id": "7803597094426869758",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "仅有DNS查询请求（authds.todesk.com）的Payload数据，无DNS响应记录、无HTTP请求/响应内容、无实际连接建立或数据传输的证据，无法判断ToDesk远程连接是否实际建立成功"
+    },
+    {
+      "biz_id": "7785028133767315456",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为200但响应体返回JSON内容{\"code\":\"100001001\",\"success\":false,\"desc\":\"未提供有效登录凭证\"}，明确表明访问Swagger UI页面因未提供有效登录凭证而被拒绝，未成功访问到Swagger UI的实际内容。"
+    },
+    {
+      "biz_id": "7785117387616911360",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为403 Forbidden，响应体明确返回'非法访问,地址不允许预览'，表明目录遍历请求被服务器拦截，未成功读取/etc/passwd文件内容。"
+    },
+    {
+      "biz_id": "7784864007464124416",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "核心证据中仅包含HTTP请求行（\"# ------------------------------------------------------------\"）、请求体（shell脚本内容）和请求头（另一段shell脚本内容），ATCK_PAYLOAD字段虽包含CVE-2014-6271特征载荷\"(){ :|:& };\"，但完全缺失HTTP响应内容（响应码、响应体、响应头均不存在）。无法从现有证据判断该漏洞利用尝试是否成功执行或已被拦截，无法确认目标效果是否达到。"
+    },
+    {
+      "biz_id": "7784743393407500287",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP请求访问/phpinfo.php，但响应体返回的是HTML跳转页面（window.location.href = \"/portal/local/index.html\"），未返回phpinfo()函数的敏感信息输出，实际被重定向到登录页面，敏感信息泄露未成功"
+    },
+    {
+      "biz_id": "7784837323838947328",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为403 Forbidden，响应体明确返回'Authentication required'及权限不足提示（'Permission you need to have (but didn't): hudson.model.Hudson.Read'），表明未认证用户访问Jenkins配置文件config.xml被拒绝，未返回目标配置数据。"
+    },
+    {
+      "biz_id": "7784749934810464256",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始数据中仅包含告警元数据信息（如攻击源IP 10.210.208.239、目标IP 10.21.18.52、端口22、SSH协议、归并数量3等），缺少SSH会话的具体内容（如登录尝试的详细交互记录、认证成功/失败的响应信息、是否建立会话等），无法判断暴力破解是否成功。"
+    },
+    {
+      "biz_id": "7784970503694811133",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始数据中仅包含告警元数据（如攻击者IP 10.21.179.198、受害者IP 192.168.11.205、SSH端口22、告警名称等），缺少SSH会话的具体内容（如登录尝试次数、认证结果、成功/失败的响应记录、会话建立状态等），无法判断暴力破解是否成功。"
+    },
+    {
+      "biz_id": "7836968239313002495",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应返回400 Bad Request，且响应体为nginx标准错误页面，未返回任何目标数据或代理成功迹象；请求中的'@localhost'被nginx直接拒绝，未触发Apache mod_proxy漏洞利用"
+    },
+    {
+      "biz_id": "7784685647840641024",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应返回502 Bad Gateway错误，nginx返回标准错误页面，未返回Swagger UI页面或API文档内容，表明请求未成功到达后端服务或后端服务异常，未实现未授权访问目标"
+    },
+    {
+      "biz_id": "7785117387214258176",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为403 Forbidden，响应体明确返回'非法访问,地址不允许预览'，表明SSRF尝试访问/etc/passwd的请求被服务器拦截，未返回目标文件内容。"
+    },
+    {
+      "biz_id": "7784907824217161727",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码为200，响应体返回了Nacos配置中心的完整配置列表，包含dataId、group、content等敏感配置信息（如数据库连接信息、Kafka认证信息等），证明未授权访问成功获取了服务端配置数据"
+    },
+    {
+      "biz_id": "7784916061293346815",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码为200 OK，响应体返回了完整的系统配置信息，包括admin_default_pwd、bypass_admin_first_pwd、mysql_root_pwd、swarm_token等敏感配置数据，证明未授权访问成功获取了目标系统的配置信息。"
+    },
+    {
+      "biz_id": "7784958944796966912",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "仅有HTTP请求信息（GET /phpinfo.php），缺少HTTP响应内容（响应码、响应体等），无法判断phpinfo.php是否成功返回敏感信息或被拦截/不存在"
+    },
+    {
+      "biz_id": "7785097318040043520",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应状态码为404 Not Found，响应体返回'{\"detail\":\"Not Found\"}'，表明请求的资源/api/openapi.json不存在，未获取到swagger/openapi敏感信息"
+    },
+    {
+      "biz_id": "7784700929132953600",
+      "type": "alarm",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始数据中核心证据字段为空（{}），仅包含告警平台元数据（如攻击者IP 10.210.225.46、受害者IP、端口137、协议nbns等），缺少HTTP请求/响应内容、载荷内容、扫描响应结果或会话建立等能证明攻击成功或失败的原始证据，无法判断扫描行为是否成功获取到目标信息或被拦截。"
+    },
+    {
+      "biz_id": "7788150710182264832",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回{\"status\":\"UP\"}，且响应头Content-Type为application/vnd.spring-boot.actuator.v3+json，证明SpringBoot Actuator的health端点被成功访问并返回了健康状态信息，未授权访问目标达成。"
+    },
+    {
+      "biz_id": "7788156049900355584",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP请求GET /actuator/health返回200状态码，响应体为{\"status\":\"UP\"}，Content-Type为application/vnd.spring-boot.actuator.v3+json，证明SpringBoot Actuator健康检查接口被成功访问并返回了敏感信息，未授权访问目标达成。"
+    },
+    {
+      "biz_id": "7784634535347453952",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回了有效的accessToken、Authorization头设置了Bearer Token、Set-Cookie设置了JSESSIONID会话标识，且响应中globalAdmin为true，表明使用nacos默认密码成功登录并获取了管理员权限"
+    },
+    {
+      "biz_id": "7784641500777775104",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "核心证据中明确包含 LOGIN_RESULT: '成功'，且 LOGIN_USER 为 'alipms'，表明攻击者使用空口令成功登录了 MySQL 数据库（10.21.41.20:23306），会话已建立。"
+    },
+    {
+      "biz_id": "7785127626047193088",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回了有效的accessToken JWT令牌，且包含\"globalAdmin\":true，表明攻击者成功利用硬编码密钥获取了Nacos管理员身份认证令牌，完成了未授权访问。"
+    },
+    {
+      "biz_id": "7786180415108120574",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回了GitLab项目的完整敏感信息，包括项目名称、仓库URL、分支信息、命名空间等，且请求中使用的private_token有效，成功获取了私有项目数据，信息泄露目标已达成。"
+    },
+    {
+      "biz_id": "7789714800738484224",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP请求成功发送至挖矿C2域名info.ackng.com，请求URI携带了主机标识信息（WIN-3HM31SD95A6、MAC地址、操作系统版本等），服务器返回HTTP 200 OK响应，表明挖矿木马已成功与C2控制端建立通信并上报系统信息。"
+    },
+    {
+      "biz_id": "7792152029724041216",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应返回200 OK，请求URI中包含主机名(winserver2008r2)、MAC地址、操作系统版本(Windows-2008ServerR2-6.1.7601-SP1)、系统架构(32bit)等敏感信息，User-Agent为Python-urllib/2.7，符合挖矿木马(Lemon Duck)典型通信特征；虽然响应体为空HTML，但200状态码表明C2服务器已成功接收并处理了该心跳/信息上报请求，实现了'与控制端建立通信'的目标"
+    },
+    {
+      "biz_id": "7784432815933718528",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回了accessToken（AUTH_DISABLED）、tokenTtl、globalAdmin:true及username:nacos，明确表明使用弱密码nacos/p******d登录成功并获取了认证令牌"
+    },
+    {
+      "biz_id": "7785243522417786880",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码为200，响应体返回了完整的JWT令牌（accessToken和refreshToken）、tokenType为'Bearer'、msg为'一切ok'，且Set-Cookie头设置了sso-token，表明使用弱密码123456登录zhao123账号已成功通过认证并建立了会话。"
+    },
+    {
+      "biz_id": "7784552864698826752",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回了Nacos用户列表数据，包含用户名'nacos'及脱敏后的密码字段'p******d'，证明攻击者通过携带accessToken成功访问了敏感接口并获取到用户凭证信息"
+    },
+    {
+      "biz_id": "7787191522014707712",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回了有效的accessToken、tokenTtl、globalAdmin:true及username:nacos，且响应头包含Authorization: Bearer令牌，表明使用硬编码JWT密钥成功伪造身份并获取了管理员认证令牌"
+    },
+    {
+      "biz_id": "7784387554796601344",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码为200，且响应体返回了完整的加密会话数据（Encrypted Boundary包裹的SPNEGO加密内容），表明WinRM认证成功并建立了加密会话通道；请求中包含有效的Negotiate认证头（NTLMSSP），响应返回了与请求匹配的加密载荷结构，证明远程命令执行通道已成功建立。"
+    },
+    {
+      "biz_id": "7784432812746047488",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码为200，响应体返回了Nacos配置列表JSON数据（totalCount/pageNumber等字段），表明未授权访问Nacos Open API成功，服务端正常返回了配置查询结果（虽当前配置为空列表，但API调用本身已成功执行）。"
+    },
+    {
+      "biz_id": "7789069211453538304",
+      "type": "alarm",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200，响应体返回了GitLab私有项目详细信息（含项目ID、名称、SSH/HTTP仓库地址、命名空间、访问链接等敏感数据），且响应头Link字段中暴露了private_token参数（glpat-ewOPXDBHKYeB9PVjUY7nqW86MQp1OmR0CA.01.0y0fq8dc0），证明攻击者利用泄露的token成功获取了GitLab项目列表信息。"
+    },
+    {
+      "biz_id": "7784613070208204800",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为404 Not Found，响应体返回nginx标准404错误页面，表明目标服务器上不存在/.svn/entries文件，敏感文件访问尝试被目标系统拒绝，未获取到任何敏感数据。"
+    },
+    {
+      "biz_id": "7785702429741252608",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为400 Bad Request，响应体明确返回'The plain HTTP request was sent to HTTPS port'，表明zgrab扫描工具发送的明文HTTP请求被nginx拒绝，未能建立有效连接或获取目标服务信息，扫描尝试被目标端口协议不匹配所拦截。"
+    },
+    {
+      "biz_id": "7786484722802065408",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为400 Bad Request，响应体明确返回'The plain HTTP request was sent to HTTPS port'，表明请求因协议错误被nginx拒绝，未到达目标登录接口，登录未成功"
+    },
+    {
+      "biz_id": "7803597268238827513",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应返回404 Not Found，响应体为'404 page not found'，表明目标登录接口不存在或无法访问，登录请求未成功到达认证逻辑，攻击未达成目标。"
+    },
+    {
+      "biz_id": "7803597376787415038",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为403 Forbidden，响应体返回nginx的禁止访问页面，表明服务器拒绝了该文件上传请求，木马文件未成功上传至目标服务器。"
+    },
+    {
+      "biz_id": "7804325797200453632",
+      "type": "alarm",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为403 Forbidden，响应体返回nginx标准拒绝页面，表明服务器拒绝了该POST上传请求，木马文件未能成功上传至目标服务器。"
+    },
+    {
+      "biz_id": "7784743960334163968",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据中核心证据字段为空（'{}'），仅包含平台告警元数据（如IOC域名ofsd.fh67k.com、情报命中标签、资产信息等），缺少HTTP请求/响应内容、载荷、进程执行结果等能确认攻击是否达成实际效果的原始证据，无法判断C2连接是否成功建立或命令是否执行。"
+    },
+    {
+      "biz_id": "7784861863192682496",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS协议层面的解析记录（10.21.121.42向DNS服务器10.21.121.190解析恶意域名qaz23.com），无HTTP请求/响应内容，无DNS响应结果（如解析成功返回的IP地址、NXDOMAIN等），无法确认恶意域名解析是否成功建立C2连接或仅被情报命中"
+    },
+    {
+      "biz_id": "7784977790802452480",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据中仅包含平台告警元数据（如IOC命中记录、DNS查询j8ih6t.hty73.com、资产信息等），核心证据字段HTTP请求/响应/载荷/进程等为空（'{}'），缺少能确认远程访问木马连接成功或失败的同次结果证据（如HTTP响应体、C2通信数据、命令执行回显等），无法判断攻击是否达成目标。"
+    },
+    {
+      "biz_id": "7784999116825026560",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS协议查询恶意域名www.212ok.com的情报命中信息（源IP 10.21.29.69向DNS服务器223.6.6.6发起查询），缺少HTTP请求与响应内容、DNS响应结果（如是否返回解析IP、解析结果是什么）、以及后续通信载荷等能确认攻击是否成功的同次结果证据。仅凭域名查询行为无法判断恶意软件是否实际感染成功或建立通信。"
+    },
+    {
+      "biz_id": "7785002698458652672",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS协议层面的元数据（源IP 10.21.121.4向DNS服务器10.21.121.190查询恶意域名v.beahh.com），无HTTP请求/响应内容，无DNS响应结果（如解析成功/失败、返回的IP地址），无后续C2通信载荷或命令执行证据，无法判断该DNS查询是否成功解析或是否建立后续恶意连接。"
+    },
+    {
+      "biz_id": "7785039361004134400",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS查询记录（协议为dns，目的端口53），核心证据字段为空（'{}'），缺少HTTP请求/响应内容、载荷数据或进程执行结果等能确认攻击效果的同次结果证据；平台情报命中RAT相关域名仅表明存在恶意域名查询行为，无法据此判断后续攻击是否成功建立连接或执行恶意操作。"
+    },
+    {
+      "biz_id": "7785039360903471104",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS查询记录（协议为dns，端口53），无HTTP请求/响应内容、无DNS响应结果（如解析到的IP地址）、无后续通信载荷或进程执行证据。仅有情报命中（download.setup-service.com为RAT相关域名）和DNS查询行为本身，无法确认攻击是否成功建立连接或投递载荷。"
+    },
+    {
+      "biz_id": "7785039361071243264",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS查询行为（10.21.177.249:62078向10.21.123.250:53查询install.app-distribution.net域名），缺少HTTP请求/响应内容、DNS响应结果、后续通信载荷或进程执行结果等能确认攻击成功或失败的同次结果证据。DNS查询本身仅为攻击链中的初始阶段（载荷投递/初始访问），无法据此判断远控木马是否实际建立连接或攻击成功。"
+    },
+    {
+      "biz_id": "7785039360970579968",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS查询行为（PROTOCOL: dns，端口53），源IP 10.21.123.250向10.24.120.190查询恶意域名install.app-distribution.net，但缺少DNS响应内容、后续HTTP请求/响应、恶意程序下载执行结果或C2通信等任何结果证据，无法判断攻击是否成功建立连接或投递载荷。"
+    },
+    {
+      "biz_id": "7785039360937025536",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS协议（端口53）查询恶意域名install.app-distribution.net的情报命中记录，无HTTP请求/响应内容、无DNS响应结果、无命令执行结果或会话建立等结果证据，无法确认攻击是否成功"
+    },
+    {
+      "biz_id": "7785072167507845120",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据中仅包含情报命中告警信息（访问恶意IOC域名polling.oastify.com），缺少HTTP请求/响应的具体内容、响应体、命令执行结果或进程行为等能确认攻击成功或失败的直接证据；情报命中仅表明存在可疑网络连接，无法据此判定WS_FTP漏洞利用是否成功。"
+    },
+    {
+      "biz_id": "7785106370983223296",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始数据中核心证据字段为空（'核心证据（HTTP请求/响应/载荷/进程等）': '{}'），仅有平台告警标签和情报命中信息（DNS访问www.userscss.top、u8eh6t.hty73.com），缺少HTTP请求/响应内容、载荷、进程执行结果等能确认攻击是否达成实际效果的原始证据，无法判断木马活动是否成功执行或建立控制。"
+    },
+    {
+      "biz_id": "7785121037055025152",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅包含DNS查询行为（协议为dns，目的端口53），记录了内网主机10.21.121.189向多个DNS服务器查询恶意域名gtm-hk.v51124.qpon，但缺少HTTP请求/响应内容、DNS响应结果、后续网络连接或命令执行等任何能确认攻击是否成功的同次结果证据。DNS查询本身仅为攻击链中的初始阶段（载荷投递/主机发现），无法据此判断远控木马是否实际建立连接或成功执行。"
+    },
+    {
+      "biz_id": "7785153979017977856",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据中仅包含DNS查询记录（PROTOCOL: dns，查询system.microsoftcdns.com域名）和平台情报标签（TI_DETECT标记为RAT相关域名），但缺少HTTP请求/响应内容、载荷数据、命令执行结果或会话建立等能确认攻击成功或失败的直接证据。DNS查询本身仅为解析域名的网络行为，无法判断后续是否成功建立C2连接或完成攻击目标。"
+    },
+    {
+      "biz_id": "7785176768416440320",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始数据中核心证据字段为空（'CMD_DATAS': '{}'），仅包含平台情报命中记录（DNS访问恶意IOC域名ofsd.fh67k.com），缺少HTTP请求/响应详情、载荷内容、进程执行结果或会话建立等能确认攻击成功或失败的同次结果证据，无法判断C2连接是否实际建立或命令是否执行。"
+    },
+    {
+      "biz_id": "7816578353864237056",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据仅显示PsExec.exe被调用并执行了命令行参数（//10.21.11.170 -u jlm -p ...），但缺少同次的网络连接结果、目标主机响应或进程执行结果等证据，无法确认远程连接是否成功建立或命令是否成功执行。"
+    },
+    {
+      "biz_id": "7816578353763573760",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "原始证据显示PsExec.exe已被实际执行，命令行参数包含完整的目标连接信息（//10.21.11.170 -u jlm -p [密码] -s -d -h -r mstdc -accepteula -nobanner c:\\windows\\temp\\ttsel.exe），进程树显示cmd.exe成功创建了PsExec进程（PID 788），且进程创建时间戳完整，表明PsExec程序已实际运行并尝试建立远程连接。"
+    },
+    {
+      "biz_id": "7819678468002930688",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据中仅包含进程列表和父子进程关系图，未包含任何HTTP请求/响应内容，也未发现Bandizip.exe实际关闭安全软件的行为证据（如终止安全软件进程、停止安全服务的操作记录），告警名称'可疑进程关闭安全软件'仅为规则触发描述，缺乏实际执行结果证据"
+    },
+    {
+      "biz_id": "7819760947246260224",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "原始证据显示AutoPico.exe（KMS激活工具，被标记为Trojan.Win32.Autokms木马）以SYSTEM权限执行了sc.exe delete \"KMSServerService\"命令，进程树完整展示了从svchost.exe→AutoPico.exe→sc.exe的调用链，且命令参数明确为删除KMSServerService服务，该命令已被EDR捕获执行，表明服务删除操作已实际发生。"
+    },
+    {
+      "biz_id": "7819763000173518848",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据中仅包含进程树信息（AutoPico.exe及其父进程链）和平台告警标签（'通过命令删除多个系统日志'），但缺少关键的HTTP请求/响应内容、文件删除操作的具体执行结果、系统日志被删除的审计记录或响应确认等能证明'删除多个系统日志'这一攻击行为实际发生或成功/失败的直接证据。进程存在不等于日志删除成功，无法从现有证据推断攻击结果。"
+    },
+    {
+      "biz_id": "7897583111773274112",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200且响应体返回公网IP地址'222.190.126.132'，证明请求成功获取到目标数据；同时进程链显示WMIC.exe执行了'csproduct get Name,UUID /value'命令，用于收集系统硬件信息，攻击者成功获取了外网IP及系统信息。"
+    },
+    {
+      "biz_id": "8087060029948231680",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "PAYLOAD2S中包含frp客户端的完整注册信息（version:0.48.0、os:linux、arch:amd64、privilege_key及run_id等），PAYLOAD2C返回了包含相同run_id的响应，表明frp代理隧道已成功建立连接并完成身份认证，存在双向通信数据交换。"
+    },
+    {
+      "biz_id": "8088519868917137408",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "HTTP响应码200 OK，响应体返回了GitLab项目详细信息（包含项目id、名称、ssh_url_to_repo、http_url_to_repo等敏感字段），证明GitLab API未授权访问成功，信息泄露目标达成；同时存在PowerShell执行策略绕过命令（-ExecutionPolicy Bypass）及Add-AppxPackage执行记录，表明攻击链后续阶段已执行"
+    },
+    {
+      "biz_id": "8101525472083640320",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "原始载荷中捕获到完整的Frp代理隧道通信协议交互：PAYLOAD2S包含客户端向服务端发送的认证信息（version:0.48.0、os:linux、arch:amd64、privilege_key、run_id等），PAYLOAD2C包含服务端返回的响应（version:0.48.0、run_id相同），后续还有多次privilege_key交换和TLS证书传输（DESKTOP-DK9Q6BL0），表明Frp代理隧道已成功建立双向通信通道。"
+    },
+    {
+      "biz_id": "8111083560520318976",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "原始证据显示Frp代理隧道通信已建立完整会话：PAYLOAD2S中包含frp客户端认证信息（version:0.48.0, os:linux, arch:amd64）及privilege_key认证成功后的响应，PAYLOAD2C中包含代理隧道建立后的实际数据传输（proxy_name:mstsc24, src_addr:31.7.56.210, dst_addr:192.168.3.105, dst_port:6024），且包含TLS握手数据和RDP协议特征（Cookie: mstshash=hello），表明frp代理隧道已成功建立并转发RDP流量。"
+    },
+    {
+      "biz_id": "7835453105230495744",
+      "type": "event",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应码为405 Not Allowed，响应体返回nginx错误页面，未返回目标数据或命令执行结果；请求中尝试的Struts2-045漏洞利用Payload（Content-Type头中嵌入OGNL表达式）被服务器拒绝，未成功执行"
+    },
+    {
+      "biz_id": "7840172984244289536",
+      "type": "event",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应体返回{\"success\":false,\"desc\":\"RSA参数解析失败\",\"code\":\"100000022\"}，明确表明请求处理失败；另一响应返回{\"success\":false,\"desc\":\"发生错误\",\"code\":\"100000002\"}，同样为失败状态；且存在404响应（HTTP Status 404 – 未找到），无目标数据返回或成功执行证据。"
+    },
+    {
+      "biz_id": "7865470513790328832",
+      "type": "event",
+      "n1": "攻击失败",
+      "n2": "攻击失败",
+      "match": true,
+      "n2_reason": "HTTP响应体明确返回{\"success\":false,\"data\":{\"status\":\"error\",\"message\":\"Fail To Upload Media\"}}，表明文件上传操作被服务器拒绝，攻击者尝试上传的ghost_shell.php文件未成功上传。"
+    },
+    {
+      "biz_id": "7897646843685683200",
+      "type": "event",
+      "n1": "无法研判",
+      "n2": "无法研判",
+      "match": true,
+      "n2_reason": "原始证据中仅包含VNC协议握手数据（RFB 003.008）和进程信息，缺少HTTP请求与响应内容，无法确认UltraVNC远程访问是否成功建立连接或会话；虽有taskkill命令但无法确认执行结果，且无同次结果证据表明攻击目标达成。"
+    },
+    {
+      "biz_id": "7900219478697230336",
+      "type": "event",
+      "n1": "攻击成功",
+      "n2": "攻击成功",
+      "match": true,
+      "n2_reason": "VNC协议交互中，服务端响应PAYLOAD2S包含RFB 003.008协议版本及认证类型列表，客户端PAYLOAD2C返回RFB 003.008并携带认证结果'iFort:1 (root)'，表明VNC认证通过且成功建立root权限的远程会话，同时EDR进程树显示攻击者IP 10.21.178.142到受害者10.23.56.71的完整攻击链路，HOST_EDGES中关联告警RESULT字段虽不能作为直接依据，但结合VNC协议握手完成及认证成功的载荷证据，确认远程访问成功建立。"
+    }
+  ]
+}
